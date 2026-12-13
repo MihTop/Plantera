@@ -114,6 +114,19 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 
+    // Тесты: корутины (runTest) и моки (Mockito) для локальных юнит-тестов
+    testImplementation(libs.coroutines.test)
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.mockito.kotlin)
+
+    // Тесты: Room и Hilt для инструментальных тестов (androidTest)
+    androidTestImplementation(libs.room.testing)
+    androidTestImplementation(libs.hilt.testing)
+    kaptAndroidTest(libs.hilt.compiler)
+
+    // Корпутины (runTest) также нужны в инструментальных тестах DAO
+    androidTestImplementation(libs.coroutines.test)
+
     // Debug
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

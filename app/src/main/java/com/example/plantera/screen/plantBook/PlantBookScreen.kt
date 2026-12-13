@@ -26,7 +26,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.example.plantera.data.plant.Plant
-import com.example.plantera.data.response.VegetationResponse
 import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)

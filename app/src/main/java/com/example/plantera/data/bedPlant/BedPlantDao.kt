@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface BedPlantDao {
+
     @Insert
     suspend fun insert(bedPlant: BedPlant): Long
 

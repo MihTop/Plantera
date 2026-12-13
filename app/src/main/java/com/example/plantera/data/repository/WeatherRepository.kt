@@ -1,6 +1,5 @@
 package com.example.plantera.data.repository
 
-import com.example.plantera.data.network.VegetationApiService
 import com.example.plantera.data.network.WeatherApiService
 import com.example.plantera.data.response.WeatherResponse
 import jakarta.inject.Inject

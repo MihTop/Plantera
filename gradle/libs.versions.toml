@@ -1,5 +1,5 @@
 [versions]
-agp = "9.3.1"
+agp = "9.4.1"
 coreKtx = "1.18.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
@@ -20,6 +20,11 @@ okhttp = "5.4.0"
 moshi = "1.15.2"
 playServicesLocation = "21.3.0"
 material3Version = "1.4.0"
+coroutinesTest = "1.9.0"
+mockitoCore = "5.25.0"
+mockitoKotlin = "5.4.0"
+hiltTesting = "2.57.2"
+roomTesting = "2.8.4"
 
 [libraries]
 # Core Android
@@ -87,6 +92,15 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3Version" }
+
+# Тесты: корутины (runTest) и моки (Mockito)
+coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockitoCore" }
+mockito-kotlin = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockitoKotlin" }
+
+# Тесты: Room (androidTest) и Hilt (androidTest)
+room-testing = { group = "androidx.room", name = "room-testing", version.ref = "roomTesting" }
+hilt-testing = { group = "com.google.dagger", name = "hilt-android-testing", version.ref = "hiltTesting" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
