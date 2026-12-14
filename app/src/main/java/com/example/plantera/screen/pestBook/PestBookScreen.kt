@@ -92,64 +92,6 @@ fun PestBookScreen(
                             )
                         }
                     }
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 12.dp)
-                    ) {
-                        Text(
-                            text = "Поражаемые растения:",
-                            fontWeight = FontWeight.Medium,
-                            fontSize = MaterialTheme.typography.bodySmall.fontSize,
-                            color = Color.Gray,
-                            modifier = Modifier.padding(bottom = 4.dp)
-                        )
-                        /*
-                        TODO Сделать запрос на поражаемые растения через подтаблицу
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(32.dp)
-                        ) {
-
-
-                            val affectedPlants = pest.affectedPlants.split(" ").filter { it.isNotEmpty() }
-
-                            affectedPlants.forEachIndexed { index, plantName ->
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .fillMaxSize()
-                                        .background(
-                                            if (index % 2 == 0)
-                                                Color(0xFFF44336)
-                                            else
-                                                Color(0xFFE53935)
-                                        ),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Row(
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Text(
-                                            text = EmojiUtils.getPlantEmoji(plantName),
-                                            fontSize = 14.sp
-                                        )
-                                        Text(
-                                            text = plantName,
-                                            color = Color.White,
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.Medium,
-                                            maxLines = 1
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        */
-                    }
                 }
             }
         }

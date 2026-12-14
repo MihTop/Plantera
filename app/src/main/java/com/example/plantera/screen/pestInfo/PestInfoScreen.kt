@@ -43,6 +43,7 @@ fun PestInfoScreen(
     viewModel: PestInfoViewModel = hiltViewModel()
 ){
     val pest by viewModel.pest.collectAsState()
+    val affectedPlants by viewModel.affectedPlants.collectAsState(initial = emptyList())
 
     Scaffold(
         topBar = {
@@ -114,41 +115,32 @@ fun PestInfoScreen(
                 modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
             )
 
-            /*
-            TODO Сделать запрос на поражаемые растения через подтаблицу
-
-            val affectedPlants = pest?.affectedPlants?.split(" ") ?: emptyList()
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(affectedPlants) { plantName ->
+                items(affectedPlants) { plant ->
                     Card(
-                        modifier = Modifier
-                            .height(40.dp)
-                            .width(100.dp),
+                        modifier = Modifier.height(40.dp).width(100.dp),
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 8.dp),
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = EmojiUtils.getPlantEmoji(plantName),
+                                text = EmojiUtils.getPlantEmoji(plant.name),
                                 fontSize = MaterialTheme.typography.bodyLarge.fontSize
                             )
                             Text(
-                                text = plantName,
+                                text = plant.name,
                                 fontSize = MaterialTheme.typography.bodySmall.fontSize
                             )
                         }
                     }
                 }
             }
-            */
             Text(
                 text = "Профилактика:",
                 fontWeight = FontWeight.Bold,

@@ -16,12 +16,16 @@ import com.example.plantera.data.pest.Pest
 import com.example.plantera.data.pest.PestDao
 import com.example.plantera.data.plant.Plant
 import com.example.plantera.data.plant.PlantDao
+import com.example.plantera.data.plantFertilizer.PlantFertilizer
+import com.example.plantera.data.plantFertilizer.PlantFertilizerDao
+import com.example.plantera.data.plantPest.PlantPest
+import com.example.plantera.data.plantPest.PlantPestDao
 import com.example.plantera.data.timetable.Timetable
 import com.example.plantera.data.timetable.TimetableDao
 
 @Database(
-    entities = [Bed::class, Plant::class, Pest::class, Fertilizer::class, BedPlant::class, Timetable::class],
-    version = 10,
+    entities = [Bed::class, Plant::class, Pest::class, Fertilizer::class, BedPlant::class, Timetable::class, PlantPest::class, PlantFertilizer::class],
+    version = 11,
     exportSchema = false
 )
 abstract class GardenDatabase : RoomDatabase() {
@@ -31,6 +35,8 @@ abstract class GardenDatabase : RoomDatabase() {
     abstract fun fertilizerDao(): FertilizerDao
     abstract fun bedPlantDao(): BedPlantDao
     abstract fun timetableDao(): TimetableDao
+    abstract fun plantPestDao(): PlantPestDao
+    abstract fun plantFertilizerDao(): PlantFertilizerDao
 
     companion object {
         @Volatile

@@ -5,10 +5,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.plantera.data.bed.Bed
 import com.example.plantera.data.bedPlant.BedPlant
+import com.example.plantera.data.fertilizer.Fertilizer
+import com.example.plantera.data.pest.Pest
 import com.example.plantera.data.plant.Plant
 import com.example.plantera.data.repository.GardenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,6 +28,9 @@ class PlantInfoViewModel @Inject constructor(
 
     private val _plant = MutableStateFlow<Plant?>(null)
     val plant: StateFlow<Plant?> = _plant.asStateFlow()
+
+    val fertilizers: Flow<List<Fertilizer>> = repository.getFertilizerByPlant(plantId)
+    val pests: Flow<List<Pest>> = repository.getPestsByPlant(plantId)
 
     init {
         loadPlant()

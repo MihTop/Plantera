@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface PestDao {
     @Insert
-    suspend fun insert(pest: Pest)
+    suspend fun insert(pest: Pest): Long
 
     @Update
     suspend fun update(pest: Pest)

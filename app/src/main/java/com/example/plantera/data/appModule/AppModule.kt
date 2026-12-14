@@ -7,6 +7,8 @@ import com.example.plantera.data.database.GardenDatabase
 import com.example.plantera.data.fertilizer.FertilizerDao
 import com.example.plantera.data.pest.PestDao
 import com.example.plantera.data.plant.PlantDao
+import com.example.plantera.data.plantFertilizer.PlantFertilizerDao
+import com.example.plantera.data.plantPest.PlantPestDao
 import com.example.plantera.data.prefs.VegetationPrefs
 import com.example.plantera.data.repository.GardenRepository
 import com.example.plantera.data.timetable.TimetableDao
@@ -52,6 +54,14 @@ object AppModule {
 
     @Provides
     @Singleton
+    fun providePlantPestDao(db: GardenDatabase): PlantPestDao = db.plantPestDao()
+
+    @Provides
+    @Singleton
+    fun providePlantFertilizerDao(db: GardenDatabase): PlantFertilizerDao = db.plantFertilizerDao()
+
+    @Provides
+    @Singleton
     fun provideVegetationPrefs(
         @ApplicationContext app: Context
     ): VegetationPrefs = VegetationPrefs(app)
@@ -64,6 +74,10 @@ object AppModule {
         pestDao: PestDao,
         fertilizerDao: FertilizerDao,
         bedPlantDao: BedPlantDao,
-        timetableDao: TimetableDao
-    ): GardenRepository = GardenRepository(bedDao, plantDao, pestDao, fertilizerDao,bedPlantDao,timetableDao)
+        timetableDao: TimetableDao,
+        plantPestDao: PlantPestDao,
+        plantFertilizerDao: PlantFertilizerDao
+    ): GardenRepository = GardenRepository(
+        bedDao, plantDao, pestDao, fertilizerDao, bedPlantDao, timetableDao, plantPestDao, plantFertilizerDao
+    )
 }

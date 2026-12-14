@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -48,31 +50,19 @@ import com.example.plantera.data.plant.Plant
 import com.example.plantera.utils.EmojiUtils
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlantInfoScreen(
     navController: NavController,
     viewModel: PlantInfoViewModel = hiltViewModel()
 ){
     val plant by viewModel.plant.collectAsState()
-    PlantInfoScreenContent(
-        plant = plant,
-        onLoadBeds = { viewModel.loadBeds() },
-        onInsertBedPlant = { viewModel.insertBedPlant(it) },
-        navController = navController
-    )
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun PlantInfoScreenContent(
-    plant: Plant?,
-    onLoadBeds: suspend () -> List<Bed>,
-    onInsertBedPlant: (Int) -> Unit,
-    navController: NavController
-) {
     var showDialog by remember { mutableStateOf(false) }
     var bedList by remember { mutableStateOf<List<Bed>>(emptyList()) }
     val scope = rememberCoroutineScope()
+
+    val fertilizers by viewModel.fertilizers.collectAsState(initial = emptyList())
+    val pests by viewModel.pests.collectAsState(initial = emptyList())
 
     Scaffold(
         floatingActionButton = {
@@ -80,7 +70,7 @@ fun PlantInfoScreenContent(
                 onClick = {
                     showDialog = true
                     scope.launch {
-                        bedList = onLoadBeds()
+                        bedList = viewModel.loadBeds()
                     }
                 },
                 icon = { Icon(Icons.Default.Add, "Добавление растения") },
@@ -114,7 +104,7 @@ fun PlantInfoScreenContent(
             AddBedPlantDialog(
                 onDismiss = { showDialog = false },
                 onBedClick = { bedId ->
-                    onInsertBedPlant(bedId)
+                    viewModel.insertBedPlant(bedId)
                     showDialog = false
                 },
                 bedList = bedList,
@@ -174,6 +164,64 @@ fun PlantInfoScreenContent(
                     modifier = Modifier.padding(16.dp),
                     fontSize = MaterialTheme.typography.bodyMedium.fontSize
                 )
+            }
+
+            Text(
+                text = "Опасные вредители и болезни:",
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+            )
+
+            LazyRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(pests) { pest ->
+                    Card(
+                        modifier = Modifier.height(40.dp).width(100.dp),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = pest.name,
+                                fontSize = MaterialTheme.typography.bodySmall.fontSize
+                            )
+                        }
+                    }
+                }
+            }
+
+            Text(
+                text = "Полезные удобрения:",
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+            )
+
+            LazyRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(fertilizers) { fertilizer ->
+                    Card(
+                        modifier = Modifier.height(40.dp).width(100.dp),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = fertilizer.name,
+                                fontSize = MaterialTheme.typography.bodySmall.fontSize
+                            )
+                        }
+                    }
+                }
             }
 
             Text(

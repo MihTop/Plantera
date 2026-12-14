@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface FertilizerDao {
     @Insert
-    suspend fun insert(fertilizer: Fertilizer)
+    suspend fun insert(fertilizer: Fertilizer): Long
 
     @Update
     suspend fun update(fertilizer: Fertilizer)

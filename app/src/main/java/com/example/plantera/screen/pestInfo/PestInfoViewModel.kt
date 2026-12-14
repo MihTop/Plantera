@@ -8,6 +8,7 @@ import com.example.plantera.data.plant.Plant
 import com.example.plantera.data.repository.GardenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,6 +24,8 @@ class PestInfoViewModel @Inject constructor(
 
     private val _pest = MutableStateFlow<Pest?>(null)
     val pest: StateFlow<Pest?> = _pest.asStateFlow()
+
+    val affectedPlants: Flow<List<Plant>> = repository.getPlantByPests(pestId)
 
     init {
         loadPest()
