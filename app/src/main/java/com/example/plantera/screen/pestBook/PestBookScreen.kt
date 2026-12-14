@@ -33,7 +33,6 @@ import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.example.plantera.utils.EmojiUtils
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PestBookScreen(
     navController: NavController,
@@ -106,12 +105,15 @@ fun PestBookScreen(
                             color = Color.Gray,
                             modifier = Modifier.padding(bottom = 4.dp)
                         )
-
+                        /*
+                        TODO Сделать запрос на поражаемые растения через подтаблицу
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(32.dp)
                         ) {
+
+
                             val affectedPlants = pest.affectedPlants.split(" ").filter { it.isNotEmpty() }
 
                             affectedPlants.forEachIndexed { index, plantName ->
@@ -146,6 +148,7 @@ fun PestBookScreen(
                                 }
                             }
                         }
+                        */
                     }
                 }
             }

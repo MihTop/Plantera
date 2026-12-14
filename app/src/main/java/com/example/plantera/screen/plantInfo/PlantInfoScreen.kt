@@ -211,7 +211,6 @@ fun PlantInfoScreenContent(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddBedPlantDialog(
     onDismiss: () -> Unit,

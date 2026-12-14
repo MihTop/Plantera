@@ -37,7 +37,6 @@ class PestDaoTest {
         id = 0,
         name = name,
         description = "Растенее ед",
-        affectedPlants = "Крапуста, дортошка",
         prevention = "Поливать тем-то",
         image = "empty.png"
     )

@@ -6,10 +6,9 @@ import android.content.Context
 import android.content.Context.ALARM_SERVICE
 import android.content.Intent
 import android.os.Build
-import android.provider.Settings
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.plantera.data.bed.Bed
 import com.example.plantera.data.repository.GardenRepository
 import com.example.plantera.data.timetable.Timetable
 import com.example.plantera.notification.NotificationReceiver
@@ -34,9 +33,23 @@ class TimetableViewModel @Inject constructor(
     private val _permissionRequired = MutableStateFlow(false)
     val permissionRequired: StateFlow<Boolean> = _permissionRequired.asStateFlow()
 
-    fun addTimetable(name: String, description: String, typeOfWork: String, date: String, time: String, equipment: String?) {
+    suspend fun loadBeds(): List<Bed>{
+        return repository.getAllBedsList()
+    }
+
+    fun addTimetable(bedId: Int, name: String, description: String, typeOfWork: String, date: String, time: String, isEveryDay: Boolean) {
         viewModelScope.launch {
-            repository.insertTimetable(Timetable(id = 0, name = name, description = description, typeOfWork = typeOfWork, date = date, time = time, equipment = equipment, isDone = false))
+            repository.insertTimetable(Timetable(
+                id = 0,
+                bedId = bedId,
+                name = name,
+                description = description,
+                typeOfWork = typeOfWork,
+                date = date,
+                time = time,
+                isEveryday = isEveryDay,
+                isDone = false)
+            )
         }
     }
 

@@ -3,8 +3,11 @@ package com.example.plantera.data.timetable
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.example.plantera.data.bed.Bed
+import com.example.plantera.data.bed.BedDao
 import com.example.plantera.data.database.GardenDatabase
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -20,6 +23,9 @@ class TimetableDaoTest {
     private lateinit var db: GardenDatabase
     private lateinit var timetableDao: TimetableDao
 
+    private lateinit var bedDao: BedDao
+    private var bedId: Int = 0
+
     @Before
     fun setUp() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -27,6 +33,12 @@ class TimetableDaoTest {
             .allowMainThreadQueries()
             .build()
         timetableDao = db.timetableDao()
+        bedDao = db.bedDao()
+
+        runBlocking {
+            bedDao.insert(Bed(id = 0, name = "Любимая", tilesX = 10, tilesY = 5))
+            bedId = bedDao.getAllBeds().first().first().id
+        }
     }
 
     @After
@@ -36,12 +48,13 @@ class TimetableDaoTest {
 
     private fun timetable(name: String, isDone: Boolean = false) = Timetable(
         id = 0,
+        bedId = bedId,
         name = name,
         description = "Описание",
         typeOfWork = "Уборка",
         date = "2026-05-01",
         time = "14:22",
-        equipment = "",
+        isEveryday = false,
         isDone = isDone
     )
 

@@ -114,8 +114,10 @@ fun PestInfoScreen(
                 modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
             )
 
-            val affectedPlants = pest?.affectedPlants?.split(" ") ?: emptyList()
+            /*
+            TODO Сделать запрос на поражаемые растения через подтаблицу
 
+            val affectedPlants = pest?.affectedPlants?.split(" ") ?: emptyList()
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -146,7 +148,7 @@ fun PestInfoScreen(
                     }
                 }
             }
-
+            */
             Text(
                 text = "Профилактика:",
                 fontWeight = FontWeight.Bold,

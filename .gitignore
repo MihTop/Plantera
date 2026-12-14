@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Локальные настройки Android Studio (состояние окна результатов тестов)
+.idea/androidTestResultsUserPreferences.xml

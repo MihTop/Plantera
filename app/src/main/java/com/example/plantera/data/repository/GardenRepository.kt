@@ -94,8 +94,8 @@ class GardenRepository @Inject constructor(
             daysToSproutForTransplant = 55,
             imageUrl = "https://ss"
         ))
-        insertPest(Pest(0,"Картофелеед","Кушает картошку","Картофель Перец","Купить мышь", "https:yss"))
-        insertPest(Pest(0,"Гниение","Убивает растение","Картофель Перец Огурец Клубника","Меньше поливать", "https:yss"))
+        insertPest(Pest(0,"Картофелеед","Кушает картошку","Купить мышь", "https:yss"))
+        insertPest(Pest(0,"Гниение","Убивает растение","Меньше поливать", "https:yss"))
         insertFertilizer(Fertilizer(0,"Сода"))
         insertFertilizer(Fertilizer(0,"Сера"))
     }
