@@ -94,7 +94,11 @@ fun PlanteraApp() {
                             onClick = {
                                 menuExpanded = false
                                 navController.navigate(Screens.Sensors.route) {
+                                    popUpTo(navController.graph.startDestinationId) {
+                                        saveState = true
+                                    }
                                     launchSingleTop = true
+                                    restoreState = true
                                 }
                             }
                         )
