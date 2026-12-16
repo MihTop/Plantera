@@ -1,4 +1,4 @@
-package com.example.plantera.emojiTest
+package com.example.plantera.weatherRepository
 
 import com.example.plantera.data.network.WeatherApiService
 import com.example.plantera.data.repository.WeatherRepository
